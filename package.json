@@ -1,0 +1,52 @@
+{
+  "name": "dezoomify-extension",
+  "version": "1.0.0",
+  "description": "Detect zoomable images in web pages and download them with dezoomify",
+  "main": "background.js",
+  "bin": "dezoomify-finder.js",
+  "scripts": {
+    "test": "tsc",
+    "build": "bash -x build.sh",
+    "find": "node dezoomify-finder-headless.js",
+    "find:headless": "node dezoomify-finder-headless.js",
+    "find:gui": "node dezoomify-finder-selenium.js",
+    "find:old": "node dezoomify-finder.js",
+    "package": "pkg . --compress GZip",
+    "package:all": "pkg . --targets node18-macos-arm64,node18-macos-x64,node18-linux-x64,node18-win-x64 --compress GZip"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lovasoa/dezoomify-extension.git"
+  },
+  "keywords": [
+    "dezoomify",
+    "zoom",
+    "image"
+  ],
+  "author": "Ophir LOJKINE",
+  "license": "GPL-3.0-or-later",
+  "bugs": {
+    "url": "https://github.com/lovasoa/dezoomify-extension/issues"
+  },
+  "homepage": "https://github.com/lovasoa/dezoomify-extension#readme",
+  "devDependencies": {
+    "@types/chrome": "0.0.91",
+    "pkg": "^5.8.1",
+    "typescript": "^3.8.3"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.5.0",
+    "playwright": "^1.57.0",
+    "puppeteer": "^21.0.0",
+    "selenium-webdriver": "^4.39.0"
+  },
+  "pkg": {
+    "assets": [
+      "node_modules/puppeteer/.local-chromium/**/*"
+    ],
+    "targets": [
+      "node18-macos-arm64"
+    ],
+    "outputPath": "dist"
+  }
+}
